@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alchimia &amp; Consapevolezza — Metacognizione, Trasformazione e Libertà</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Variabili cromatiche e design tokens alchemico-rock */
+    :root {
+      --bg-void: #070709;
+      --bg-obsidian: #0e0e13;
+      --bg-slate: #15161e;
+      --gold-antique: #d4af37;
+      --gold-bright: #f3d27a;
+      --copper-amber: #c96a38;
+      --crimson-pulse: #b8293d;
+      --electric-cyan: #38bdf8;
+      --text-primary: #f4f1ea;
+      --text-muted: #b5b0a6;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.08), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(201, 106, 56, 0.09), transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(184, 41, 61, 0.07), transparent 50%);
+    }
+
+    /* Grana sottile tipo carta/metallo inciso */
+    .alchemical-grain {
+      background-image: radial-gradient(rgba(244, 241, 234, 0.045) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Bagliori e bordi alchemici */
+    .gold-glow {
+      box-shadow: 0 0 36px rgba(212, 175, 55, 0.16), inset 0 0 20px rgba(212, 175, 55, 0.06);
+    }
+
+    .rock-border {
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      position: relative;
+    }
+
+    .rock-border::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(243, 210, 122, 0.45), rgba(201, 106, 56, 0.15), rgba(184, 41, 61, 0.35));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes counterSpin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.04); }
+    }
+
+    .ring-clockwise {
+      transform-origin: 200px 200px;
+      animation: slowSpin 48s linear infinite;
+    }
+
+    .ring-anticlockwise {
+      transform-origin: 200px 200px;
+      animation: counterSpin 34s linear infinite;
+    }
+
+    .aura-pulse {
+      transform-origin: 200px 200px;
+      animation: pulseAura 5.5s ease-in-out infinite;
+    }
+
+    /* Animazione di entrata sezioni */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bottone tattile alchemico-rock */
+    .btn-alchemical {
+      background: linear-gradient(135deg, #d4af37 0%, #c96a38 55%, #8f1d2c 100%);
+      color: #09090c;
+      box-shadow: 0 6px 24px rgba(201, 106, 56, 0.28), 0 0 0 1px rgba(243, 210, 122, 0.45);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-alchemical:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35), 0 0 0 1px rgba(243, 210, 122, 0.75);
+      filter: brightness(1.06);
+    }
+
+    .btn-alchemical:active {
+      transform: translateY(1px) scale(0.99);
+    }
+  </style>
+</head>
+<body class="alchemical-grain selection:bg-[#d4af37]/30 selection:text-[#f3d27a]">
+
+  <!-- Barra di navigazione superiore chiara e reattiva -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#070709]/85 border-b border-[#d4af37]/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+        <!-- Piccolo simbolo SVG alchemico del triangolo e cerchio -->
+        <svg class="w-8 h-8 text-[#d4af37] transition-transform duration-500 group-hover:rotate-90" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2" />
+          <polygon points="20,7 32,28 8,28" stroke="#c96a38" stroke-width="1.5" fill="rgba(212,175,55,0.08)" />
+          <circle cx="20" cy="21" r="3.5" fill="#f3d27a" />
+        </svg>
+        <div class="leading-tight">
+          <span class="font-serif-editorial text-lg sm:text-xl font-semibold tracking-wide text-[#f4f1ea]">ARS METACOGNITA</span>
+          <span class="block font-mono-code text-[10px] uppercase tracking-[0.22em] text-[#d4af37]">Psiche · Corpo · Fuoco</span>
+        </div>
+      </a>
+
+      <!-- Link desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-xs sm:text-sm font-medium text-[#b5b0a6]">
+        <a href="#trama" class="hover:text-[#f3d27a] transition-colors py-2">Trama &amp; Storie</a>
+        <a href="#pionieri" class="hover:text-[#f3d27a] transition-colors py-2">Pionieri &amp; Alchimia</a>
+        <a href="#violenza" class="hover:text-[#f3d27a] transition-colors py-2">Violenza &amp; Corpo</a>
+        <a href="#laboratorio" class="hover:text-[#f3d27a] transition-colors py-2">Laboratorio</a>
+        <a href="#diritti-social" class="hover:text-[#f3d27a] transition-colors py-2">Autrice &amp; Social</a>
+      </nav>
+
+      <!-- Bottone menu mobile -->
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2.5 rounded-xl border border-[#d4af37]/30 text-[#f3d27a] hover:bg-[#15161e] transition-colors">
+        <span class="sr-only">Apri menu di navigazione</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu a tendina mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0e0e13] border-b border-[#d4af37]/20 px-4 py-3 space-y-1">
+      <a href="#hero" class="block px-3 py-2.5 rounded-xl text-sm text-[#f4f1ea] hover:bg-[#15161e] hover:text-[#f3d27a]">Astrolabio &amp; Apertura</a>
+      <a href="#trama" class="block px-3 py-2.5 rounded-xl text-sm text-[#f4f1ea] hover:bg-[#15161e] hover:text-[#f3d27a]">Trama, Storie &amp; Codice</a>
+      <a href="#pionieri" class="block px-3 py-2.5 rounded-xl text-sm text-[#f4f1ea] hover:bg-[#15161e] hover:text-[#f3d27a]">Pionieri &amp; Linguaggio Alchemico</a>
+      <a href="#violenza" class="block px-3 py-2.5 rounded-xl text-sm text-[#f4f1ea] hover:bg-[#15161e] hover:text-[#f3d27a]">Violenza, Corpo &amp; Metacognizione</a>
+      <a href="#laboratorio" class="block px-3 py-2.5 rounded-xl text-sm text-[#f4f1ea] hover:bg-[#15161e] hover:text-[#f3d27a]">Laboratorio Rapido</a>
+      <a href="#diritti-social" class="block px-3 py-2.5 rounded-xl text-sm text-[#f4f1ea] hover:bg-[#15161e] hover:text-[#f3d27a]">Diritti, Autrice &amp; Social</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO: ALCHIMIA & CONSAPEVOLEZZA + ASTROLABIO INTERATTIVO -->
+    <section id="hero" class="relative pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Colonna sinistra: Titolo d'impatto, sottotitolo psico-fisico e psico-filosofico, invito -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#15161e] border border-[#d4af37]/30 text-xs font-mono-code text-[#f3d27a] tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-[#c96a38] animate-pulse"></span>
+            Frequenza Psico-Fisica &amp; Psico-Filosofica
+          </div>
+
+          <h1 class="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] tracking-tight text-[#f4f1ea]">
+            Alchimia &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#f3d27a] via-[#d4af37] to-[#c96a38]">Consapevolezza</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#b5b0a6] leading-relaxed">
+            Quando il pensiero si ripiega su sé stesso, riguarda dieci volte una storia per sentirsi al sicuro o cerca ordine nel frastuono, non è semplice vanità: è la mente e il corpo che tentano di negoziare con l’incertezza. Questo spazio unisce la lucidità della <strong class="text-[#f4f1ea] font-medium">metacognizione</strong>, il fuoco simbolico dell’<strong class="text-[#f3d27a] font-medium">alchimia</strong> e una presa di coscienza netta su come la <strong class="text-[#f4f1ea] font-medium">violenza psicologica e fisica</strong> incida sulla nostra capacità di osservare, sentire e scegliere.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#laboratorio" class="btn-alchemical px-6 py-3.5 rounded-2xl font-semibold text-sm sm:text-base inline-flex items-center gap-2">
+              <span>Entra nel Laboratorio</span>
+              <span aria-hidden="true">⟶</span>
+            </a>
+            <a href="#trama" class="px-5 py-3.5 rounded-2xl border border-[#d4af37]/35 bg-[#0e0e13]/90 text-[#f4f1ea] hover:border-[#f3d27a] hover:text-[#f3d27a] transition-all text-sm sm:text-base font-medium">
+              Leggi la Trama
+            </a>
+          </div>
+
+          <!-- Selettore rapido degli stati dell'Astrolabio -->
+          <div class="pt-4">
+            <p class="font-mono-code text-[11px] uppercase tracking-[0.2em] text-[#b5b0a6] mb-3">
+              Ruota l’Astrolabio / Specchio Alchemico:
+            </p>
+            <div id="astrolabe-controls" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="group" aria-label="Stati dell'Astrolabio Alchemico">
+              <button type="button" data-state="nigredo" class="astrolabe-btn p-3 rounded-2xl text-left border transition-all bg-[#15161e] border-[#d4af37]/50 text-[#f3d27a]">
+                <span class="block font-mono-code text-[10px] uppercase opacity-75">Fase I</span>
+                <span class="font-serif-editorial text-base font-semibold">Nigredo</span>
+              </button>
+              <button type="button" data-state="dialogo" class="astrolabe-btn p-3 rounded-2xl text-left border transition-all bg-[#0e0e13] border-white/10 text-[#b5b0a6] hover:border-[#d4af37]/40">
+                <span class="block font-mono-code text-[10px] uppercase opacity-75">Fase II</span>
+                <span class="font-serif-editorial text-base font-semibold">Dialogo Interiore</span>
+              </button>
+              <button type="button" data-state="regolazione" class="astrolabe-btn p-3 rounded-2xl text-left border transition-all bg-[#0e0e13] border-white/10 text-[#b5b0a6] hover:border-[#d4af37]/40">
+                <span class="block font-mono-code text-[10px] uppercase opacity-75">Fase III</span>
+                <span class="font-serif-editorial text-base font-semibold">Regolazione</span>
+              </button>
+              <button type="button" data-state="integrazione" class="astrolabe-btn p-3 rounded-2xl text-left border transition-all bg-[#0e0e13] border-white/10 text-[#b5b0a6] hover:border-[#d4af37]/40">
+                <span class="block font-mono-code text-[10px] uppercase opacity-75">Fase IV</span>
+                <span class="font-serif-editorial text-base font-semibold">Integrazione</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonna destra: Astrolabio / Specchio Alchemico SVG + Scheda di lettura dinamica -->
+        <div class="lg:col-span-6">
+          <div class="rock-border rounded-3xl bg-[#0e0e13]/95 p-5 sm:p-7 gold-glow">
+            <div class="flex flex-col items-center">
+              <svg id="astrolabe-svg" viewBox="0 0 400 400" class="w-full max-w-[360px] h-auto select-none" role="img" aria-label="Astrolabio Alchemico Interattivo">
+                <defs>
+                  <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                    <stop id="glow-stop-1" offset="0%" stop-color="#f3d27a" stop-opacity="0.35" />
+                    <stop id="glow-stop-2" offset="55%" stop-color="#c96a38" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#070709" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f3d27a" />
+                    <stop offset="50%" stop-color="#d4af37" />
+                    <stop offset="100%" stop-color="#c96a38" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Alone centrale pulsante -->
+                <circle class="aura-pulse" cx="200" cy="200" r="165" fill="url(#coreGlow)" />
+
+                <!-- Anello esterno fisso con gradi -->
+                <circle cx="200" cy="200" r="178" stroke="url(#goldStroke)" stroke-width="1.5" fill="none" opacity="0.75" />
+                <circle cx="200" cy="200" r="168" stroke="#d4af37" stroke-width="0.75" stroke-dasharray="2 6" fill="none" opacity="0.6" />
+
+                <!-- Anello orario rotante -->
+                <g class="ring-clockwise">
+                  <circle cx="200" cy="200" r="144" stroke="#c96a38" stroke-width="1.2" stroke-dasharray="14 8" fill="none" />
+                  <polygon points="200,52 206,64 194,64" fill="#f3d27a" />
+                  <polygon points="200,348 206,336 194,336" fill="#f3d27a" />
+                  <polygon points="52,200 64,194 64,206" fill="#c96a38" />
+                  <polygon points="348,200 336,194 336,206" fill="#c96a38" />
+                </g>
+
+                <!-- Anello geometrico antiorario: triangoli opposti (fuoco e acqua/specchio) -->
+                <g class="ring-anticlockwise">
+                  <circle cx="200" cy="200" r="112" stroke="#d4af37" stroke-width="1" fill="rgba(21,22,30,0.45)" />
+                  <!-- Triangolo rivolto verso l'alto -->
+                  <polygon points="200,98 292,256 108,256" stroke="#f3d27a" stroke-width="1.5" fill="rgba(212,175,55,0.06)" />
+                  <!-- Triangolo rivolto verso il basso -->
+                  <polygon points="200,302 108,144 292,144" stroke="#c96a38" stroke-width="1.4" fill="rgba(201,106,56,0.06)" />
+                </g>
+
+                <!-- Specchio centrale e asse dell'osservatore -->
+                <circle cx="200" cy="200" r="56" fill="#070709" stroke="url(#goldStroke)" stroke-width="2" />
+                <circle cx="200" cy="200" r="46" fill="none" stroke="#b8293d" stroke-width="0.9" stroke-dasharray="4 4" />
+                <line x1="200" y1="150" x2="200" y2="250" stroke="#f3d27a" stroke-width="0.8" opacity="0.5" />
+                <line x1="150" y1="200" x2="250" y2="200" stroke="#f3d27a" stroke-width="0.8" opacity="0.5" />
+
+                <!-- Glifo dinamico al centro -->
+                <g id="astrolabe-center-glyph">
+                  <circle cx="200" cy="200" r="14" fill="none" stroke="#f3d27a" stroke-width="1.8" />
+                  <circle cx="200" cy="200" r="4.5" fill="#c96a38" />
+                </g>
+
+                <text x="200" y="274" text-anchor="middle" fill="#f3d27a" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="3" id="astrolabe-svg-label">NIGREDO</text>
+              </svg>
+
+              <!-- Descrizione dinamica dello stato selezionato -->
+              <div id="astrolabe-readout" class="w-full mt-4 pt-5 border-t border-white/10 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 id="astro-title" class="font-serif-editorial text-2xl font-semibold text-[#f3d27a]">Nigredo · L’Ombra che Chiede Ascolto</h2>
+                  <span id="astro-tag" class="font-mono-code text-[11px] px-2.5 py-1 rounded-full bg-[#b8293d]/20 text-[#ff8fa0] border border-[#b8293d]/40">Soglia &amp; Attrito</span>
+                </div>
+                <p id="astro-body" class="text-sm text-[#d8d3c8] leading-relaxed">
+                  Riguardare di continuo le storie per controllare passato, presente e futuro può nascere dal bisogno di tenere a bada il dubbio, la vulnerabilità o l’eco di ferite passate. In alchimia la Nigredo non è condanna: è il buio fertile in cui ciò che fa attrito viene finalmente notato.
+                </p>
+                <p id="astro-transform" class="text-xs sm:text-sm text-[#b5b0a6] italic border-l-2 border-[#d4af37] pl-3">
+                  Chiave di trasformazione: osserva l’impulso a ricontrollare senza punirti; chiediti quale paura o fatica sta cercando protezione dietro quel gesto.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. LA TRAMA DEL PERCORSO & AUTO-OSSERVAZIONE (STORIE, NUMERI ARABI, PROGRAMMATORI) -->
+    <section id="trama" class="reveal-section py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10">
+      <div class="max-w-3xl mb-12">
+        <span class="font-mono-code text-xs uppercase tracking-[0.22em] text-[#c96a38]">01 · La Trama del Percorso</span>
+        <h2 class="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#f4f1ea] mt-2">
+          Dalle Storie Controllate al Codice che Respira
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Discorso narrativo continuo (niente elenchi piatti) -->
+        <div class="lg:col-span-7 space-y-5 text-[#d8d3c8] text-base leading-relaxed">
+          <p>
+            Il nostro viaggio ha preso forma da un gesto quotidiano che molti conoscono bene: <strong class="text-[#f4f1ea]">riguardare tante volte le proprie storie</strong> per verificare che il passato, il presente e il futuro del profilo appaiano puliti, coerenti, al riparo da sbavature o fraintendimenti. Quando l’occhio torna sullo stesso fotogramma, non sta soltanto controllando l’estetica esterna: sta cercando una tregua mentale, la sensazione che tutto sia sotto controllo e che nulla possa sfuggire o ferire.
+          </p>
+          <p>
+            Eppure, proprio quel controllo reiterato ha un prezzo: allunga il tempo trascorso sullo schermo, frammenta il respiro e trasforma una verifica utile in un’abitudine pesante. Il passaggio dai <strong class="text-[#f3d27a]">test sui numeri arabi in italiano</strong> (dove ogni cifra va letta, tradotta e ricontrollata con attenzione) fino alla riflessione sulla <strong class="text-[#f3d27a]">mente dei programmatori</strong> illumina l’altra faccia della medaglia. Chi scrive codice sa che un errore — un <em>bug</em> — non è una colpa personale che cancella il valore di chi lavora: è un segnale preciso in un passaggio logico.
+          </p>
+          <p>
+            I grandi programmatori hanno imparato a incanalare la verifica senza restarne paralizzati: isolano il punto in cui il flusso si inceppa, testano un’ipotesi, osservano il risultato e, una volta risolto, rilasciano il ciclo per far avanzare l’opera. Trasportare questa postura nella vita significa passare dal <em>controllo ossessivo che trattiene</em> alla <strong class="text-[#f4f1ea]">verifica lucida che libera</strong>.
+          </p>
+        </div>
+
+        <!-- Rappresentazione SVG: dal Loop di Verifica al Ciclo di Debug Creativo -->
+        <div class="lg:col-span-5 rock-border rounded-3xl bg-[#0e0e13] p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-code text-xs uppercase tracking-widest text-[#d4af37]">Schema Visivo · Loop vs Debug</span>
+            <span class="font-mono-code text-xs text-[#c96a38]">v.2026</span>
+          </div>
+
+          <svg viewBox="0 0 420 290" class="w-full h-auto" role="img" aria-label="Rappresentazione visiva del passaggio dal loop di controllo al debug consapevole">
+            <!-- Lato sinistro: Spirale chiusa del controllo -->
+            <rect x="14" y="18" width="182" height="254" rx="18" fill="#15161e" stroke="#b8293d" stroke-opacity="0.45" />
+            <text x="105" y="44" text-anchor="middle" fill="#ff8fa0" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">LOOP DI CONTROLLO</text>
+            <path d="M105,72 C148,72 164,108 145,142 C126,174 72,172 58,138 C45,108 72,88 102,96 C126,102 132,130 114,144" stroke="#b8293d" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <circle cx="114" cy="144" r="4" fill="#ff8fa0" />
+            <text x="105" y="198" text-anchor="middle" fill="#f4f1ea" font-family="Cormorant Garamond, serif" font-size="16" font-style="italic">Storie · Dubbio · Fatica</text>
+            <text x="105" y="220" text-anchor="middle" fill="#b5b0a6" font-family="Inter, sans-serif" font-size="11">Si cerca sicurezza ma si</text>
+            <text x="105" y="236" text-anchor="middle" fill="#b5b0a6" font-family="Inter, sans-serif" font-size="11">consuma energia vitale.</text>
+
+            <!-- Freccia di trasformazione -->
+            <path d="M202,145 L218,145" stroke="#f3d27a" stroke-width="2" />
+            <polygon points="218,140 227,145 218,150" fill="#f3d27a" />
+
+            <!-- Lato destro: Ciclo iterativo del programmatore consapevole -->
+            <rect x="224" y="18" width="182" height="254" rx="18" fill="#15161e" stroke="#d4af37" stroke-opacity="0.45" />
+            <text x="315" y="44" text-anchor="middle" fill="#f3d27a" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">DEBUG &amp; CREAZIONE</text>
+            <circle cx="315" cy="118" r="44" stroke="#d4af37" stroke-width="1.8" stroke-dasharray="180 40" fill="none" />
+            <polygon points="355,104 363,115 349,116" fill="#f3d27a" />
+            <text x="315" y="115" text-anchor="middle" fill="#f4f1ea" font-family="JetBrains Mono, monospace" font-size="10">ISOLA</text>
+            <text x="315" y="129" text-anchor="middle" fill="#c96a38" font-family="JetBrains Mono, monospace" font-size="10">RILASCIA</text>
+            <text x="315" y="198" text-anchor="middle" fill="#f4f1ea" font-family="Cormorant Garamond, serif" font-size="16" font-style="italic">Logica · Valore · Soglia</text>
+            <text x="315" y="220" text-anchor="middle" fill="#b5b0a6" font-family="Inter, sans-serif" font-size="11">L’errore è dato, non colpa;</text>
+            <text x="315" y="236" text-anchor="middle" fill="#b5b0a6" font-family="Inter, sans-serif" font-size="11">il ciclo si chiude e crea.</text>
+          </svg>
+
+          <p class="font-mono-code text-xs text-[#b5b0a6] leading-relaxed">
+            // Dal test sulle cifre arabe alla scrittura di sé: il controllo ha senso solo quando ha una fine chiara.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PIONIERI & LINGUAGGIO ALCHEMICO (FLAVELL, BROWN, SILBERER, JUNG) -->
+    <section id="pionieri" class="reveal-section py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono-code text-xs uppercase tracking-[0.22em] text-[#d4af37]">02 · Pionieri &amp; Linguaggio Alchemico</span>
+          <h2 class="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#f4f1ea] mt-2">
+            Quattro Sguardi sulla Mente che Si Trasforma
+          </h2>
+        </div>
+        <p class="text-sm text-[#b5b0a6] max-w-md">
+          Seleziona una voce per esplorare come psicologia metacognitiva e alchimia simbolica illuminano il controllo, le ferite e la creazione.
+        </p>
+      </div>
+
+      <!-- Schede interattive dei 4 pionieri -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-3" id="pioneer-tabs">
+          <button type="button" data-pioneer="flavell" class="pioneer-tab w-full text-left p-4 rounded-2xl border transition-all bg-[#15161e] border-[#d4af37] shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="font-serif-editorial text-xl font-semibold text-[#f3d27a]">John H. Flavell</span>
+              <span class="font-mono-code text-[11px] text-[#d4af37]">Esperienze</span>
+            </div>
+            <p class="text-xs text-[#b5b0a6] mt-1">Segnali che guidano o interrompono l’azione nel vivo del fare.</p>
+          </button>
+
+          <button type="button" data-pioneer="brown" class="pioneer-tab w-full text-left p-4 rounded-2xl border transition-all bg-[#0e0e13] border-white/10 hover:border-[#d4af37]/40">
+            <div class="flex items-center justify-between">
+              <span class="font-serif-editorial text-xl font-semibold text-[#f4f1ea]">Ann L. Brown</span>
+              <span class="font-mono-code text-[11px] text-[#c96a38]">Regolazione</span>
+            </div>
+            <p class="text-xs text-[#b5b0a6] mt-1">Pianificazione, monitoraggio e valutazione in equilibrio dinamico.</p>
+          </button>
+
+          <button type="button" data-pioneer="silberer" class="pioneer-tab w-full text-left p-4 rounded-2xl border transition-all bg-[#0e0e13] border-white/10 hover:border-[#d4af37]/40">
+            <div class="flex items-center justify-between">
+              <span class="font-serif-editorial text-xl font-semibold text-[#f4f1ea]">Herbert Silberer</span>
+              <span class="font-mono-code text-[11px] text-[#f3d27a]">Autosimbolismo</span>
+            </div>
+            <p class="text-xs text-[#b5b0a6] mt-1">L’alchimia come specchio interiore e dialogo dell’anima con sé stessa.</p>
+          </button>
+
+          <button type="button" data-pioneer="jung" class="pioneer-tab w-full text-left p-4 rounded-2xl border transition-all bg-[#0e0e13] border-white/10 hover:border-[#d4af37]/40">
+            <div class="flex items-center justify-between">
+              <span class="font-serif-editorial text-xl font-semibold text-[#f4f1ea]">Carl Gustav Jung</span>
+              <span class="font-mono-code text-[11px] text-[#ff8fa0]">Nigredo &amp; Sintesi</span>
+            </div>
+            <p class="text-xs text-[#b5b0a6] mt-1">L’ombra della Nigredo e l’integrazione degli opposti nell’individuazione.</p>
+          </button>
+        </div>
+
+        <!-- Pannello di approfondimento narrativo e visivo -->
+        <div id="pioneer-detail" class="lg:col-span-7 rock-border rounded-3xl bg-[#0e0e13] p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+              <div>
+                <span id="pioneer-era" class="font-mono-code text-xs uppercase tracking-widest text-[#c96a38]">Metacognizione · Esperienze Interne</span>
+                <h3 id="pioneer-name" class="font-serif-editorial text-3xl font-bold text-[#f3d27a] mt-1">John H. Flavell</h3>
+              </div>
+              <span id="pioneer-badge" class="font-mono-code text-xs px-3 py-1 rounded-full bg-[#d4af37]/15 text-[#f3d27a] border border-[#d4af37]/30">Guida &amp; Interruzione</span>
+            </div>
+
+            <p id="pioneer-text-1" class="text-[#e6e2d8] leading-relaxed">
+              Flavell ha mostrato che la mente non si limita a pensare: avverte anche come sta procedendo. Le <strong>esperienze metacognitive</strong> sono quelle impressioni, sensazioni o intuizioni consapevoli che compaiono mentre agiamo — come sentire che un passaggio non è ancora chiaro o che la stanchezza sta offuscando lo sguardo.
+            </p>
+            <p id="pioneer-text-2" class="text-[#b5b0a6] leading-relaxed">
+              Queste esperienze possono <strong>guidare</strong> un’azione spingendoti a rileggere con calma o a cambiare metodo, oppure <strong>interromperla</strong> quando senti di aver perso il filo o di stare andando a vuoto. Riconoscere il segnale interno permette di fermarsi per scelta, anziché restare intrappolati in una ripetizione automatica.
+            </p>
+          </div>
+
+          <!-- Diagramma simbolico sintetico in fondo al pannello -->
+          <div id="pioneer-diagram" class="rounded-2xl bg-[#15161e] border border-white/10 p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono-code">
+              <span class="text-[#f3d27a]">SEGNALE INTERNO</span>
+              <span class="hidden sm:inline text-[#c96a38]">──▶</span>
+              <span class="text-[#f4f1ea]">GUIDA (riallinea e prosegue)</span>
+              <span class="hidden sm:inline text-[#c96a38]">/</span>
+              <span class="text-[#ff8fa0]">INTERRUZIONE (ferma e respira)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VIOLENZA, CORPO E METACOGNIZIONE (SENSIBILIZZAZIONE + SCHEMA PSICO-FISICO E PSICO-FILOSOFICO) -->
+    <section id="violenza" class="reveal-section py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10">
+      <div class="max-w-3xl mb-10">
+        <span class="font-mono-code text-xs uppercase tracking-[0.22em] text-[#ff8fa0]">03 · Sensibilizzazione, Corpo &amp; Metacognizione</span>
+        <h2 class="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#f4f1ea] mt-2">
+          Quando la Violenza Incrina lo Specchio della Mente
+        </h2>
+        <p class="text-[#b5b0a6] mt-4 text-base leading-relaxed">
+          Esplorare la metacognizione senza dimenticare la realtà delle ferite umane significa guardare in faccia ciò che accade quando una persona subisce <strong class="text-[#f4f1ea]">violenza psicologica</strong> — svalutazione, manipolazione della realtà, umiliazione, colpevolizzazione o controllo coercitivo — oppure <strong class="text-[#f4f1ea]">violenza fisica</strong>, che invade il corpo e viola i confini più intimi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Narrazione psico-fisica e psico-filosofica -->
+        <div class="lg:col-span-6 space-y-5 text-[#d8d3c8] leading-relaxed">
+          <p>
+            Sul piano <strong class="text-[#f3d27a]">psicologico e metacognitivo</strong>, la violenza logora la fiducia nel proprio giudizio e nella propria memoria. Chi viene ripetutamente sminuito o confuso può arrivare a dubitare di ciò che ha visto, provato o deciso, vivendo in allerta costante. In quello stato il monitoraggio mentale non è più una bussola libera: diventa un radar d’emergenza che assorbe energie per prevenire colpi o giudizi.
+          </p>
+          <p>
+            Sul piano <strong class="text-[#c96a38]">fisico</strong>, il corpo registra la minaccia attraverso contrazioni muscolari, respiro corto, disturbi del sonno, affaticamento o distacco protettivo. Anche gesti come ricontrollare ossessivamente ciò che si mostra all’esterno possono radicarsi come tentativo estremo di evitare conflitti, fraintendimenti o nuove ferite.
+          </p>
+          <p>
+            Sul piano <strong class="text-[#f4f1ea]">filosofico</strong>, la violenza tocca il diritto fondamentale a esistere con dignità e sovranità interiore. La consapevolezza non serve mai a colpevolizzare chi ha subito un sopruso: la responsabilità appartiene sempre a chi agisce la violenza. Il lavoro interiore e la cura servono invece a restituire voce, confini, respiro e fiducia nella propria parola.
+          </p>
+
+          <!-- Box di sensibilizzazione e ascolto -->
+          <div class="rounded-2xl bg-gradient-to-br from-[#240b12] to-[#121218] border border-[#b8293d]/50 p-5 space-y-2">
+            <p class="font-mono-code text-xs uppercase tracking-widest text-[#ff8fa0]">Nota di Sensibilizzazione</p>
+            <p class="text-sm text-[#f4f1ea] leading-relaxed">
+              La violenza psicologica e la violenza fisica non sono mai colpa di chi le subisce. Riconoscere il peso che lasciano sull’attenzione, sul corpo e sull’autostima è un atto di verità e di tutela: chiedere supporto a persone fidate, professioniste o servizi dedicati è un passo concreto per tornare a abitare il proprio spazio in sicurezza.
+            </p>
+          </div>
+        </div>
+
+        <!-- Schema Interattivo Psico-Fisico e Psico-Filosofico -->
+        <div class="lg:col-span-6 rock-border rounded-3xl bg-[#0e0e13] p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-mono-code text-xs uppercase tracking-widest text-[#d4af37]">Schema Psico-Fisico &amp; Psico-Filosofico</span>
+              <h3 class="font-serif-editorial text-2xl font-semibold text-[#f4f1ea] mt-0.5">Mappa d’Impatto e Risonanza</h3>
+            </div>
+            <div class="flex rounded-xl bg-[#15161e] p-1 border border-white/10" role="group" aria-label="Modalità di lettura dello schema">
+              <button type="button" id="mode-impact" class="px-3 py-1.5 rounded-lg text-xs font-mono-code bg-[#b8293d]/30 text-[#ff8fa0] transition-colors">Impatto Violenza</button>
+              <button type="button" id="mode-healing" class="px-3 py-1.5 rounded-lg text-xs font-mono-code text-[#b5b0a6] hover:text-[#f3d27a] transition-colors">Via di Cura</button>
+            </div>
+          </div>
+
+          <!-- Diagramma SVG a tre assi: Psiche · Corpo · Senso -->
+          <svg viewBox="0 0 460 250" class="w-full h-auto" role="img" aria-label="Schema psico-fisico e psico-filosofico">
+            <!-- Connessioni -->
+            <line x1="90" y1="75" x2="230" y2="185" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65" />
+            <line x1="370" y1="75" x2="230" y2="185" stroke="#c96a38" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65" />
+            <line x1="90" y1="75" x2="370" y2="75" stroke="#f3d27a" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65" />
+
+            <!-- Nodo 1: Psiche & Metacognizione -->
+            <rect x="16" y="22" width="148" height="92" rx="16" fill="#15161e" stroke="#f3d27a" stroke-width="1.4" />
+            <text x="90" y="46" text-anchor="middle" fill="#f3d27a" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">PIANO PSICHICO</text>
+            <text x="90" y="68" text-anchor="middle" fill="#f4f1ea" font-family="Cormorant Garamond, serif" font-size="16" font-weight="600" id="svg-psych-title">Dubbio &amp; Allerta</text>
+            <text x="90" y="90" text-anchor="middle" fill="#b5b0a6" font-family="Inter, sans-serif" font-size="10.5" id="svg-psych-sub">Giudizio e memoria sotto tiro</text>
+
+            <!-- Nodo 2: Corpo & Respiro -->
+            <rect x="296" y="22" width="148" height="92" rx="16" fill="#15161e" stroke="#c96a38" stroke-width="1.4" />
+            <text x="370" y="46" text-anchor="middle" fill="#c96a38" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">PIANO FISICO</text>
+            <text x="370" y="68" text-anchor="middle" fill="#f4f1ea" font-family="Cormorant Garamond, serif" font-size="16" font-weight="600" id="svg-body-title">Tensione &amp; Soglia</text>
+            <text x="370" y="90" text-anchor="middle" fill="#b5b0a6" font-family="Inter, sans-serif" font-size="10.5" id="svg-body-sub">Respiro corto, stanchezza</text>
+
+            <!-- Nodo 3: Filosofico & Identità -->
+            <rect x="136" y="146" width="188" height="92" rx="16" fill="#15161e" stroke="#b8293d" stroke-width="1.5" id="svg-phil-box" />
+            <text x="230" y="170" text-anchor="middle" fill="#ff8fa0" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" id="svg-phil-label">PIANO FILOSOFICO</text>
+            <text x="230" y="192" text-anchor="middle" fill="#f4f1ea" font-family="Cormorant Garamond, serif" font-size="16" font-weight="600" id="svg-phil-title">Confini &amp; Dignità</text>
+            <text x="230" y="214" text-anchor="middle" fill="#b5b0a6" font-family="Inter, sans-serif" font-size="10.5" id="svg-phil-sub">Ricomporre sé oltre la ferita</text>
+          </svg>
+
+          <!-- Dettaglio testuale sincronizzato con lo schema -->
+          <div id="schema-detail-box" class="rounded-2xl bg-[#15161e] border border-white/10 p-4 text-sm text-[#d8d3c8] leading-relaxed">
+            <strong class="text-[#ff8fa0]">Lettura — Impatto della violenza:</strong> quando la violenza psicologica o fisica irrompe, la mente tenta di prevedere ogni rischio irrigidendosi o controllando compulsivamente, mentre il corpo trattiene fatica e allarme. Riconoscerlo è il primo passo per smettere di addossarsi colpe non proprie.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LABORATORIO / DIARIO RAPIDO INTERATTIVO -->
+    <section id="laboratorio" class="reveal-section py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10">
+      <div class="rock-border rounded-3xl bg-gradient-to-b from-[#12121a] to-[#09090d] p-6 sm:p-10 gold-glow">
+        <div class="max-w-2xl mb-8">
+          <span class="font-mono-code text-xs uppercase tracking-[0.22em] text-[#f3d27a]">04 · Laboratorio / Diario Rapido</span>
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#f4f1ea] mt-2">
+            Come Ti Senti Adesso? Scegli una Soglia
+          </h2>
+          <p class="text-sm sm:text-base text-[#b5b0a6] mt-2">
+            Seleziona lo stato che somiglia di più al tuo momento presente per ricevere una chiave di lettura pratica, una prospettiva simbolica e un piccolo gesto concreto.
+          </p>
+        </div>
+
+        <!-- Pulsanti di stato -->
+        <div id="lab-state-buttons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+          <button type="button" data-mood="riguardo" class="lab-mood-btn p-4 rounded-2xl border text-left transition-all bg-[#191a24] border-[#d4af37] text-[#f3d27a]">
+            <span class="block font-mono-code text-[11px] uppercase opacity-80">Stato 01</span>
+            <span class="font-serif-editorial text-xl font-semibold">Riguardo troppo</span>
+          </button>
+          <button type="button" data-mood="tensione" class="lab-mood-btn p-4 rounded-2xl border text-left transition-all bg-[#0e0e13] border-white/10 text-[#f4f1ea] hover:border-[#d4af37]/40">
+            <span class="block font-mono-code text-[11px] uppercase text-[#c96a38]">Stato 02</span>
+            <span class="font-serif-editorial text-xl font-semibold">Sento tensione</span>
+          </button>
+          <button type="button" data-mood="chiarezza" class="lab-mood-btn p-4 rounded-2xl border text-left transition-all bg-[#0e0e13] border-white/10 text-[#f4f1ea] hover:border-[#d4af37]/40">
+            <span class="block font-mono-code text-[11px] uppercase text-[#f3d27a]">Stato 03</span>
+            <span class="font-serif-editorial text-xl font-semibold">Cerco chiarezza</span>
+          </button>
+          <button type="button" data-mood="trasformare" class="lab-mood-btn p-4 rounded-2xl border text-left transition-all bg-[#0e0e13] border-white/10 text-[#f4f1ea] hover:border-[#d4af37]/40">
+            <span class="block font-mono-code text-[11px] uppercase text-[#ff8fa0]">Stato 04</span>
+            <span class="font-serif-editorial text-xl font-semibold">Voglio trasformare</span>
+          </button>
+        </div>
+
+        <!-- Risposta + Appunto rapido personale -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div id="lab-reading-card" class="lg:col-span-7 rounded-2xl bg-[#0e0e13] border border-[#d4af37]/25 p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="lab-title" class="font-serif-editorial text-2xl font-semibold text-[#f3d27a]">Quando riguardi troppo le tue storie</h3>
+              <span id="lab-archetype" class="font-mono-code text-xs px-2.5 py-1 rounded-full bg-[#15161e] text-[#c96a38] border border-[#c96a38]/30">Controllo &amp; Rassicurazione</span>
+            </div>
+            <p id="lab-insight" class="text-sm sm:text-base text-[#e6e2d8] leading-relaxed">
+              Tornare più volte sullo stesso contenuto per controllare passato, presente e futuro del profilo significa spesso cercare una conferma che calmi l’inquietudine. Eppure la perfezione esterna non spegne il dubbio interiore: è la pausa che restituisce respiro.
+            </p>
+            <div class="rounded-xl bg-[#15161e] p-4 border-l-4 border-[#d4af37]">
+              <p class="font-mono-code text-[11px] uppercase tracking-wider text-[#d4af37] mb-1">Azione minima concreta</p>
+              <p id="lab-action" class="text-sm text-[#d8d3c8]">
+                Concediti una verifica sola e consapevole, poi appoggia il telefono a faccia in giù per quindici minuti e fai tre respiri lenti sentendo l’appoggio dei piedi a terra.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl bg-[#15161e] border border-white/10 p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <label for="journal-note" class="block font-mono-code text-xs uppercase tracking-wider text-[#f3d27a]">
+                Appunto libero del momento (resta nel browser)
+              </label>
+              <p class="text-xs text-[#b5b0a6]">
+                Scrivi una frase su ciò che stai provando o su un confine che vuoi proteggere oggi.
+              </p>
+              <textarea id="journal-note" rows="4" placeholder="Es. Oggi voglio verificare con calma e poi lasciare andare il controllo..." class="w-full mt-2 rounded-xl bg-[#070709] border border-white/15 focus:border-[#d4af37] focus:outline-none p-3.5 text-sm text-[#f4f1ea] placeholder:text-[#6f6b63] resize-none"></textarea>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button id="save-note-btn" type="button" class="btn-alchemical px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+                  Salva appunto
+                </button>
+                <button id="copy-note-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-[#d4af37]/35 text-[#f4f1ea] hover:border-[#f3d27a] transition-colors">
+                  Copia testo
+                </button>
+              </div>
+              <!-- Messaggio di stato non bloccante (mai alert) -->
+              <p id="journal-status" class="font-mono-code text-xs text-[#b5b0a6] min-h-[1.25rem]" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DIRITTI DELL'AUTRICE, RICERCHE E CANALI SOCIAL -->
+    <section id="diritti-social" class="reveal-section py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10">
+      <div class="rock-border rounded-3xl bg-[#0e0e13]/95 p-6 sm:p-10 gold-glow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="font-mono-code text-xs uppercase tracking-[0.22em] text-[#d4af37]">05 · Diritti d’Autore &amp; Ricerche</span>
+              <h2 class="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#f4f1ea] mt-2">
+                Autrice e Ricerche di Luana detta Nena
+              </h2>
+            </div>
+
+            <p class="text-sm sm:text-base text-[#d8d3c8] leading-relaxed">
+              Tutti i testi, l’impostazione concettuale, gli schemi psico-fisici e psico-filosofici, le intuizioni sul controllo delle storie, sulle esperienze metacognitive e sulla trasformazione alchemica nascono dalle ricerche e dalla voce di <strong class="text-[#f3d27a] font-semibold">Luana detta Nena</strong>, autrice del percorso e delle relative elaborazioni.
+            </p>
+
+            <p class="text-sm sm:text-base text-[#b5b0a6] leading-relaxed">
+              Ogni contenuto, ricerca, riflessione o rielaborazione presente in questo progetto è tutelato dai diritti dell’autrice: la condivisione o la citazione sono benvenute purché avvengano nel rispetto della paternità intellettuale, del contesto di sensibilizzazione e senza alterarne il senso.
+            </p>
+
+            <div class="rounded-2xl bg-[#15161e] border border-[#d4af37]/25 p-4 text-xs sm:text-sm text-[#d8d3c8] leading-relaxed">
+              <strong class="text-[#f3d27a] font-mono-code uppercase tracking-wider text-xs block mb-1">Nota sui Diritti d’Autore</strong>
+              © Luana detta Nena — Tutti i diritti sull’opera, sulle ricerche e sulle elaborazioni originali dell’autrice sono riservati.
+            </div>
+          </div>
+
+          <!-- Scheda Canali Instagram -->
+          <div class="lg:col-span-5 rounded-2xl bg-[#15161e] border border-white/10 p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <span class="font-mono-code text-[11px] uppercase tracking-widest text-[#c96a38]">Spazi &amp; Profili</span>
+                <h3 class="font-serif-editorial text-2xl font-semibold text-[#f4f1ea] mt-0.5">Canali Instagram</h3>
+              </div>
+              <svg class="w-6 h-6 text-[#f3d27a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+
+            <div class="space-y-3">
+              <a href="https://www.instagram.com/onthin.ice/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-[#0e0e13] border border-[#d4af37]/30 hover:border-[#f3d27a] transition-all group">
+                <div>
+                  <span class="block font-mono-code text-[10px] uppercase tracking-widest text-[#d4af37]">Instagram · Profilo 01</span>
+                  <span class="font-mono-code text-base font-semibold text-[#f4f1ea] group-hover:text-[#f3d27a] transition-colors">@onthin.ice</span>
+                </div>
+                <span class="text-[#f3d27a] text-sm font-mono-code" aria-hidden="true">↗</span>
+              </a>
+
+              <a href="https://www.instagram.com/lucfz_er/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-[#0e0e13] border border-[#c96a38]/30 hover:border-[#f3d27a] transition-all group">
+                <div>
+                  <span class="block font-mono-code text-[10px] uppercase tracking-widest text-[#c96a38]">Instagram · Profilo 02</span>
+                  <span class="font-mono-code text-base font-semibold text-[#f4f1ea] group-hover:text-[#f3d27a] transition-colors">@lucfz_er</span>
+                </div>
+                <span class="text-[#f3d27a] text-sm font-mono-code" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <p class="text-xs text-[#b5b0a6] leading-relaxed">
+              Riferimenti social ufficiali collegati all’autrice e alle ricerche di <strong class="text-[#f4f1ea] font-medium">Luana detta Nena</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#070709] py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#b5b0a6]">
+      <div class="font-serif-editorial text-base text-[#f4f1ea]">
+        Alchimia &amp; Consapevolezza <span class="text-[#d4af37]">·</span> <span class="italic text-[#b5b0a6]">Luana detta Nena</span>
+      </div>
+      <p class="font-mono-code text-[11px] text-center sm:text-right">
+        © Luana detta Nena · Diritti dell’autrice e delle ricerche · @onthin.ice · @lucfz_er
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. Menu mobile responsive
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener("click", function () {
+          const isOpen = !mobileMenu.classList.contains("hidden");
+          mobileMenu.classList.toggle("hidden", isOpen);
+          menuBtn.setAttribute("aria-expanded", String(!isOpen));
+        });
+
+        mobileMenu.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileMenu.classList.add("hidden");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // 2. Rivela sezioni allo scorrimento con IntersectionObserver
+      const revealEls = document.querySelectorAll(".reveal-section");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      // 3. Astrolabio / Specchio Alchemico interattivo nell'Hero
+      const astrolabeData = {
+        nigredo: {
+          label: "NIGREDO",
+          title: "Nigredo · L’Ombra che Chiede Ascolto",
+          tag: "Soglia & Attrito",
+          body: "Riguardare di continuo le storie per controllare passato, presente e futuro può nascere dal bisogno di tenere a bada il dubbio, la vulnerabilità o l’eco di ferite passate. In alchimia la Nigredo non è condanna: è il buio fertile in cui ciò che fa attrito viene finalmente notato.",
+          transform: "Chiave di trasformazione: osserva l’impulso a ricontrollare senza punirti; chiediti quale paura o fatica sta cercando protezione dietro quel gesto.",
+          glyph: '<circle cx="200" cy="200" r="15" fill="none" stroke="#f3d27a" stroke-width="1.8"/><circle cx="200" cy="200" r="5" fill="#b8293d"/>'
+        },
+        dialogo: {
+          label: "DIALOGO",
+          title: "Dialogo Interiore · Lo Specchio di Silberer",
+          tag: "Autosimbolismo",
+          body: "La stanchezza, il dubbio o il cambio di ritmo prendono forma in immagini interiori. Quando ti fermi a guardare il riflesso, non stai solo controllando un’immagine: stai ascoltando il dialogo tra la parte che agisce e quella che cerca senso.",
+          transform: "Chiave di trasformazione: dai un nome preciso a ciò che senti prima di reagire; la chiarezza riduce il rumore del controllo automatico.",
+          glyph: '<polygon points="200,183 215,208 185,208" fill="none" stroke="#f3d27a" stroke-width="1.8"/><circle cx="200" cy="200" r="3" fill="#f3d27a"/>'
+        },
+        regolazione: {
+          label: "REGOLAZIONE",
+          title: "Regolazione Metacognitiva · Il Timone",
+          tag: "Flavell & Brown",
+          body: "Pianificare con misura, monitorare ciò che sta accadendo e valutare quando il compito è compiuto permette di guidare o interrompere un’azione con libertà, proprio come un programmatore che isola un bug e chiude il ciclo senza distruggersi.",
+          transform: "Chiave di trasformazione: stabilisci in anticipo quando una verifica è sufficiente e quando è il momento di chiudere il cerchio.",
+          glyph: '<rect x="187" y="187" width="26" height="26" rx="4" fill="none" stroke="#f3d27a" stroke-width="1.8" transform="rotate(45 200 200)"/><circle cx="200" cy="200" r="4" fill="#c96a38"/>'
+        },
+        integrazione: {
+          label: "INTEGRAZIONE",
+          title: "Integrazione degli Opposti · Libertà & Confini",
+          tag: "Sintesi Alchemica",
+          body: "Forza e vulnerabilità, rigore e spontaneità, memoria della ferita e apertura al presente non devono annullarsi. Integrare gli opposti significa abitare il proprio corpo e il proprio giudizio con confini chiari, al riparo dalla violenza e dal controllo cieco.",
+          transform: "Chiave di trasformazione: tieni insieme ciò che hai appreso senza farne una gabbia; la libertà nasce quando puoi scegliere di fermarti.",
+          glyph: '<circle cx="200" cy="200" r="16" fill="none" stroke="#f3d27a" stroke-width="1.6"/><polygon points="200,186 212,207 188,207" fill="rgba(243,210,122,0.22)" stroke="#c96a38" stroke-width="1.4"/>'
+        }
+      };
+
+      const astroButtons = document.querySelectorAll(".astrolabe-btn");
+      const astroTitle = document.getElementById("astro-title");
+      const astroTag = document.getElementById("astro-tag");
+      const astroBody = document.getElementById("astro-body");
+      const astroTransform = document.getElementById("astro-transform");
+      const astroGlyph = document.getElementById("astrolabe-center-glyph");
+      const astroSvgLabel = document.getElementById("astrolabe-svg-label");
+
+      astroButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const stateKey = btn.getAttribute("data-state");
+          const data = astrolabeData[stateKey];
+          if (!data) return;
+
+          astroButtons.forEach(function (b) {
+            b.className = "astrolabe-btn p-3 rounded-2xl text-left border transition-all bg-[#0e0e13] border-white/10 text-[#b5b0a6] hover:border-[#d4af37]/40";
+          });
+          btn.className = "astrolabe-btn p-3 rounded-2xl text-left border transition-all bg-[#15161e] border-[#d4af37] text-[#f3d27a]";
+
+          if (astroTitle) astroTitle.textContent = data.title;
+          if (astroTag) astroTag.textContent = data.tag;
+          if (astroBody) astroBody.textContent = data.body;
+          if (astroTransform) astroTransform.textContent = data.transform;
+          if (astroGlyph) astroGlyph.innerHTML = data.glyph;
+          if (astroSvgLabel) astroSvgLabel.textContent = data.label;
+        });
+      });
+
+      // 4. Sezione Pionieri interattiva
+      const pioneerData = {
+        flavell: {
+          era: "Metacognizione · Esperienze Interne",
+          name: "John H. Flavell",
+          badge: "Guida & Interruzione",
+          text1: "Flavell ha mostrato che la mente non si limita a pensare: avverte anche come sta procedendo. Le esperienze metacognitive sono quelle impressioni, sensazioni o intuizioni consapevoli che compaiono mentre agiamo — come sentire che un passaggio non è ancora chiaro o che la stanchezza sta offuscando lo sguardo.",
+          text2: "Queste esperienze possono guidare un’azione spingendoti a rileggere con calma o a cambiare metodo, oppure interromperla quando senti di aver perso il filo o di stare andando a vuoto. Riconoscere il segnale interno permette di fermarsi per scelta, anziché restare intrappolati in una ripetizione automatica.",
+          diagram: '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono-code"><span class="text-[#f3d27a]">SEGNALE INTERNO</span><span class="hidden sm:inline text-[#c96a38]">──▶</span><span class="text-[#f4f1ea]">GUIDA (riallinea e prosegue)</span><span class="hidden sm:inline text-[#c96a38]">/</span><span class="text-[#ff8fa0]">INTERRUZIONE (ferma e respira)</span></div>'
+        },
+        brown: {
+          era: "Regolazione Cognitiva · Architettura dell’Azione",
+          name: "Ann L. Brown",
+          badge: "Pianifica · Controlla · Valuta",
+          text1: "Ann L. Brown ha evidenziato il valore della regolazione metacognitiva: pianificare prima di muoversi, controllare durante il percorso e valutare a posteriori se la strategia ha funzionato. Non basta accorgersi di un pensiero: serve saper governare il ritmo dell’azione.",
+          text2: "Quando una di queste fasi perde misura — per esempio quando il controllo si ripete all’infinito senza arrivare a una valutazione serena — il processo si appesantisce. La chiave è ridare un confine chiaro all’inizio, alla verifica e alla conclusione.",
+          diagram: '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono-code"><span class="text-[#f3d27a]">1. PIANIFICAZIONE</span><span class="text-[#c96a38]">──▶</span><span class="text-[#f4f1ea]">2. CONTROLLO MIRATO</span><span class="text-[#c96a38]">──▶</span><span class="text-[#f3d27a]">3. VALUTAZIONE &amp; CHIUSURA</span></div>'
+        },
+        silberer: {
+          era: "Alchimia & Simbolismo · Fenomeno Autosimbolico",
+          name: "Herbert Silberer",
+          badge: "Dialogo dell’Anima",
+          text1: "Herbert Silberer ha osservato come stati interiori — fatica, esitazione, passaggi di coscienza — si traducano in immagini simboliche. Nel suo sguardo, l’alchimia non è soltanto manipolazione di sostanze, ma un cammino simbolico di trasformazione interiore e dialogo dell’anima con sé stessa.",
+          text2: "Quando osservi un’immagine, un ricordo o uno schermo con insistenza, potresti star mettendo in scena una domanda interiore. Ascoltare quel dialogo senza giudizio aiuta a capire cosa chiede davvero attenzione.",
+          diagram: '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono-code"><span class="text-[#c96a38]">STATO / FATICA</span><span class="text-[#f3d27a]">──▶</span><span class="text-[#f4f1ea]">IMMAGINE AUTOSIMBOLICA</span><span class="text-[#f3d27a]">──▶</span><span class="text-[#f3d27a]">ASCOLTO INTERIORE</span></div>'
+        },
+        jung: {
+          era: "Psicologia del Profondo · Individuazione",
+          name: "Carl Gustav Jung",
+          badge: "Nigredo & Opposti",
+          text1: "Carl Gustav Jung ha approfondito i simboli alchemici come immagini dell’inconscio e del processo di individuazione. La Nigredo, l’opera al nero, segna il confronto con l’ombra, la crisi e la frizione interiore: un passaggio faticoso ma decisivo per non restare prigionieri di maschere rigide.",
+          text2: "L’integrazione degli opposti non cancella le tensioni né nega il dolore, ma le mette in relazione in una sintesi più ampia e consapevole, restituendo centro e libertà a chi attraversa la prova.",
+          diagram: '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono-code"><span class="text-[#ff8fa0]">NIGREDO (ombra &amp; crisi)</span><span class="text-[#f3d27a]">──▶</span><span class="text-[#f4f1ea]">INTEGRAZIONE DEGLI OPPOSTI</span><span class="text-[#f3d27a]">──▶</span><span class="text-[#f3d27a]">INDIVIDUAZIONE</span></div>'
+        }
+      };
+
+      const pioneerTabs = document.querySelectorAll(".pioneer-tab");
+      const pioneerEra = document.getElementById("pioneer-era");
+      const pioneerName = document.getElementById("pioneer-name");
+      const pioneerBadge = document.getElementById("pioneer-badge");
+      const pioneerText1 = document.getElementById("pioneer-text-1");
+      const pioneerText2 = document.getElementById("pioneer-text-2");
+      const pioneerDiagram = document.getElementById("pioneer-diagram");
+
+      pioneerTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const key = tab.getAttribute("data-pioneer");
+          const item = pioneerData[key];
+          if (!item) return;
+
+          pioneerTabs.forEach(function (t) {
+            t.className = "pioneer-tab w-full text-left p-4 rounded-2xl border transition-all bg-[#0e0e13] border-white/10 hover:border-[#d4af37]/40";
+            const titleEl = t.querySelector("span.font-serif-editorial");
+            if (titleEl) {
+              titleEl.classList.remove("text-[#f3d27a]");
+              titleEl.classList.add("text-[#f4f1ea]");
+            }
+          });
+
+          tab.className = "pioneer-tab w-full text-left p-4 rounded-2xl border transition-all bg-[#15161e] border-[#d4af37] shadow-lg";
+          const activeTitleEl = tab.querySelector("span.font-serif-editorial");
+          if (activeTitleEl) {
+            activeTitleEl.classList.remove("text-[#f4f1ea]");
+            activeTitleEl.classList.add("text-[#f3d27a]");
+          }
+
+          if (pioneerEra) pioneerEra.textContent = item.era;
+          if (pioneerName) pioneerName.textContent = item.name;
+          if (pioneerBadge) pioneerBadge.textContent = item.badge;
+          if (pioneerText1) pioneerText1.textContent = item.text1;
+          if (pioneerText2) pioneerText2.textContent = item.text2;
+          if (pioneerDiagram) pioneerDiagram.innerHTML = item.diagram;
+        });
+      });
+
+      // 5. Switch Schema Psico-Fisico / Psico-Filosofico (Impatto vs Via di Cura)
+      const modeImpactBtn = document.getElementById("mode-impact");
+      const modeHealingBtn = document.getElementById("mode-healing");
+      const svgPsychTitle = document.getElementById("svg-psych-title");
+      const svgPsychSub = document.getElementById("svg-psych-sub");
+      const svgBodyTitle = document.getElementById("svg-body-title");
+      const svgBodySub = document.getElementById("svg-body-sub");
+      const svgPhilTitle = document.getElementById("svg-phil-title");
+      const svgPhilSub = document.getElementById("svg-phil-sub");
+      const schemaDetailBox = document.getElementById("schema-detail-box");
+
+      function setSchemaMode(mode) {
+        if (mode === "impact") {
+          if (modeImpactBtn) modeImpactBtn.className = "px-3 py-1.5 rounded-lg text-xs font-mono-code bg-[#b8293d]/30 text-[#ff8fa0] transition-colors";
+          if (modeHealingBtn) modeHealingBtn.className = "px-3 py-1.5 rounded-lg text-xs font-mono-code text-[#b5b0a6] hover:text-[#f3d27a] transition-colors";
+          if (svgPsychTitle) svgPsychTitle.textContent = "Dubbio & Allerta";
+          if (svgPsychSub) svgPsychSub.textContent = "Giudizio e memoria sotto tiro";
+          if (svgBodyTitle) svgBodyTitle.textContent = "Tensione & Soglia";
+          if (svgBodySub) svgBodySub.textContent = "Respiro corto, stanchezza";
+          if (svgPhilTitle) svgPhilTitle.textContent = "Confini & Dignità";
+          if (svgPhilSub) svgPhilSub.textContent = "Ricomporre sé oltre la ferita";
+          if (schemaDetailBox) {
+            schemaDetailBox.innerHTML = '<strong class="text-[#ff8fa0]">Lettura — Impatto della violenza:</strong> quando la violenza psicologica o fisica irrompe, la mente tenta di prevedere ogni rischio irrigidendosi o controllando compulsivamente, mentre il corpo trattiene fatica e allarme. Riconoscerlo è il primo passo per smettere di addossarsi colpe non proprie.';
+          }
+        } else {
+          if (modeHealingBtn) modeHealingBtn.className = "px-3 py-1.5 rounded-lg text-xs font-mono-code bg-[#d4af37]/25 text-[#f3d27a] transition-colors";
+          if (modeImpactBtn) modeImpactBtn.className = "px-3 py-1.5 rounded-lg text-xs font-mono-code text-[#b5b0a6] hover:text-[#ff8fa0] transition-colors";
+          if (svgPsychTitle) svgPsychTitle.textContent = "Osservazione Lucida";
+          if (svgPsychSub) svgPsychSub.textContent = "Fiducia nel proprio giudizio";
+          if (svgBodyTitle) svgBodyTitle.textContent = "Respiro & Radicamento";
+          if (svgBodySub) svgBodySub.textContent = "Ascolto dei limiti del corpo";
+          if (svgPhilTitle) svgPhilTitle.textContent = "Sovranità & Senso";
+          if (svgPhilSub) svgPhilSub.textContent = "Libertà di scegliere e chiudere";
+          if (schemaDetailBox) {
+            schemaDetailBox.innerHTML = '<strong class="text-[#f3d27a]">Lettura — Via di cura e ricomposizione:</strong> riportare il respiro nel corpo, dare parola al vissuto senza colpevolizzarsi e costruire confini sicuri trasforma il controllo difensivo in presenza consapevole.';
+          }
+        }
+      }
+
+      if (modeImpactBtn) modeImpactBtn.addEventListener("click", function () { setSchemaMode("impact"); });
+      if (modeHealingBtn) modeHealingBtn.addEventListener("click", function () { setSchemaMode("healing"); });
+
+      // 6. Laboratorio / Diario Rapido interattivo
+      const labMoods = {
+        riguardo: {
+          title: "Quando riguardi troppo le tue storie",
+          archetype: "Controllo & Rassicurazione",
+          insight: "Tornare più volte sullo stesso contenuto per controllare passato, presente e futuro del profilo significa spesso cercare una conferma che calmi l’inquietudine. Eppure la perfezione esterna non spegne il dubbio interiore: è la pausa che restituisce respiro.",
+          action: "Concediti una verifica sola e consapevole, poi appoggia il telefono a faccia in giù per quindici minuti e fai tre respiri lenti sentendo l’appoggio dei piedi a terra."
+        },
+        tensione: {
+          title: "Quando senti tensione nel corpo o nella mente",
+          archetype: "Soglia Psico-Fisica",
+          insight: "La tensione è un linguaggio diretto: spesso arriva prima del pensiero chiaro per segnalare sovraccarico, difesa o bisogno di riparo. Non serve forzarla a sparire con la rabbia; serve notarci dentro senza giudizio.",
+          action: "Abbassa leggermente le spalle, allunga l’espirazione più dell’inspirazione per un minuto e chiediti se stai reggendo un peso che non ti appartiene."
+        },
+        chiarezza: {
+          title: "Quando cerchi chiarezza tra i passaggi",
+          archetype: "Debug & Regolazione",
+          insight: "Proprio come nei calcoli o nell’analisi di un codice, quando tutto sembra confuso conviene isolare un singolo passaggio alla volta invece di rivedere l’intero sistema insieme.",
+          action: "Scrivi una sola domanda essenziale sul foglio o nell’appunto qui accanto e rispondi con un passo concreto fattibile oggi."
+        },
+        trasformare: {
+          title: "Quando vuoi trasformare una ferita o un blocco",
+          archetype: "Nigredo & Sintesi",
+          insight: "Trasformare non significa cancellare ciò che è accaduto né negare la fatica: significa integrare l’esperienza in una consapevolezza più ampia, proteggendo i tuoi confini e il tuo valore.",
+          action: "Riconosci con fermezza ciò che merita rispetto e tutela nella tua vita, e scegli un piccolo gesto di cura verso te stesso o verso chi può sostenerti."
+        }
+      };
+
+      const moodBtns = document.querySelectorAll(".lab-mood-btn");
+      const labTitle = document.getElementById("lab-title");
+      const labArchetype = document.getElementById("lab-archetype");
+      const labInsight = document.getElementById("lab-insight");
+      const labAction = document.getElementById("lab-action");
+      const journalNote = document.getElementById("journal-note");
+      const saveNoteBtn = document.getElementById("save-note-btn");
+      const copyNoteBtn = document.getElementById("copy-note-btn");
+      const journalStatus = document.getElementById("journal-status");
+
+      const STORAGE_KEY = "ars_metacognita_appunto_v1";
+
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved && journalNote) {
+          journalNote.value = saved;
+          if (journalStatus) journalStatus.textContent = "Appunto precedente recuperato in locale.";
+        }
+      } catch (e) {
+        // Ignora errori di accesso allo storage in contesti ristretti
+      }
+
+      moodBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const moodKey = btn.getAttribute("data-mood");
+          const info = labMoods[moodKey];
+          if (!info) return;
+
+          moodBtns.forEach(function (b) {
+            b.className = "lab-mood-btn p-4 rounded-2xl border text-left transition-all bg-[#0e0e13] border-white/10 text-[#f4f1ea] hover:border-[#d4af37]/40";
+          });
+          btn.className = "lab-mood-btn p-4 rounded-2xl border text-left transition-all bg-[#191a24] border-[#d4af37] text-[#f3d27a]";
+
+          if (labTitle) labTitle.textContent = info.title;
+          if (labArchetype) labArchetype.textContent = info.archetype;
+          if (labInsight) labInsight.textContent = info.insight;
+          if (labAction) labAction.textContent = info.action;
+        });
+      });
+
+      if (saveNoteBtn && journalNote && journalStatus) {
+        saveNoteBtn.addEventListener("click", function () {
+          const text = journalNote.value.trim();
+          try {
+            window.localStorage.setItem(STORAGE_KEY, journalNote.value);
+            journalStatus.textContent = text
+              ? "Appunto salvato nel tuo browser."
+              : "Spazio svuotato e salvato in locale.";
+          } catch (e) {
+            journalStatus.textContent = "Nota aggiornata nella sessione corrente.";
+          }
+        });
+      }
+
+      if (copyNoteBtn && journalNote && journalStatus) {
+        copyNoteBtn.addEventListener("click", function () {
+          const content = journalNote.value;
+          if (!content.trim()) {
+            journalStatus.textContent = "Scrivi prima un pensiero da copiare.";
+            return;
+          }
+          try {
+            journalNote.select();
+            document.execCommand("copy");
+            journalStatus.textContent = "Appunto copiato negli appunti.";
+          } catch (e) {
+            journalStatus.textContent = "Seleziona il testo per copiarlo manualmente.";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
